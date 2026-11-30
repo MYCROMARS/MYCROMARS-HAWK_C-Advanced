@@ -35,6 +35,11 @@ void math_d(void){
     // #endif
 
     // Byte size of your system
+    // On my system using MinGW/GCC on Windows, I get:
+    // Size of float:       4 Bytes   =  accurate 6–7 
+    // Size of double:      8 Bytes   =  accurate 15-16 
+    // Size of long double: 16 Bytes  =  accurate 18-19 
+
     printf("Size of float:       %zu Bytes\n", sizeof(float));
     printf("Size of double:      %zu Bytes\n", sizeof(double));
     printf("Size of long double: %zu Bytes\n", sizeof(long double));
@@ -51,8 +56,8 @@ void math_d(void){
     printf("PI .36Lf: %.36Lf\n\n", PI_LD);
 
     // Create: Semicircle (Radius = 1) PI/180° = 1 rad
-    float rad_1       = (float)PI_D / 180;
-    double rad_2      = PI_D / 180;
+    float rad_1       = (float)PI_D / 180.0f;
+    double rad_2      = PI_D / 180.0;
     long double rad_3 = PI_LD / 180.0L;
     
     // float sinhf(float x);             Single-Precision .6  decimal places
@@ -88,12 +93,13 @@ void math_d(void){
     printf("Output with 19 decimal places.\n");
     printf("With `long double`, values may become imprecise after 15 digits, " 
            "depending on the system and compiler being used.\n");
-    printf("result/rad Long double: %.19Lf°\n\n", result_3/rad_3);
+
+    printf("\nResult/rad Long double: %.19Lf°\n\n", result_3/rad_3);
 
     long double angle = result_3/rad_3;    // Your calculated result
     long double digit_1 = 1e-15L;          // Permissible deviation (0.000000000000001)
 
-    printf("digit .14 %.19Lf\n", digit_1);
+    printf("digit .15 %.19Lf\n", digit_1);
 
     // Is it accurate enough?
     if (fabsl(angle - 30.0L) < digit_1) {
@@ -114,7 +120,7 @@ void math_d(void){
         printf("Not close enough.\n\n");
     }
 
-    long double digit_3 = 1e-19L;           // Permissible deviation (0.0000000000000001)
+    long double digit_3 = 1e-19L;           // Permissible deviation (0.0000000000000000001)
 
     printf("digit .19 %.19Lf\n", digit_3);
 
@@ -124,4 +130,30 @@ void math_d(void){
     else{
         printf("Not close enough.\n");
     }
+
+    /*
+    long double epsilons[] = {1e-15L, 1e-16L, 1e-19L, 1e-25L};
+
+    for (int i = 0; i < 4; i++) {
+        printf("Toleranz %.2Le -> ", epsilons[i]);
+        if (fabsl(angle - 30.0L) < epsilons[i]) {
+            printf("Close enough.\n");
+        } else {
+            printf("Not close enough.\n");
+        }
+    }
+    */
+
+    // Here you can see a better initial value for a test.
+    // Digits before the decimal point + digits after the decimal point = approx. 18–19 significant digits.)
+    printf("realistic limit value test:\n");
+    long double sin_val   = 0.3L;
+    long double exact_deg = 17.4576031237220922845209585770492863L; //16
+
+    long double angle2 = asinl(sin_val) / rad_3;
+    long double diff  = fabsl(angle2 - exact_deg);
+
+    printf("Calculated: %.25Lf\n", angle2);
+    printf("Differece:  %.25Lf (%.2Le)\n", diff, diff); //0.0000000000000000069388939
+
 }
