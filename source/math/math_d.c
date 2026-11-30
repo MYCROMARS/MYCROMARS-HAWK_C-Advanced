@@ -40,21 +40,15 @@ void math_d(void){
     printf("Size of long double: %zu Bytes\n", sizeof(long double));
 
     
-    printf("Here you can see the point at which the computer can no"
+    printf("\nHere you can see the point at which the computer can no"
            "longer represent the numbers accurately.\n");
-    printf("For `float`, after the 5th digit.\n");
-    printf("For `double`, after the 14th digit.\n");
-    printf("For `long double`, after the 15th digit.\n\n");
-
-    printf("PI_LD as string: 3.141592653589793238462643383279502884L\n\n");
-
-    //long double PI_d2 = 3.1415926535897932384626433832795;
-
+   
+    printf("PI_LD as string: 3.141592653589793238462643383279502884\n\n");
 
     // The output shows that the values ​​are accurate to at least 15 decimal places.
-    printf("PI: %.15Lf\n", PI_LD);
-    printf("PI: %.19Lf\n", PI_LD);
-    printf("PI: %.31Lf\n\n", PI_LD);
+    printf("PI .15Lf: %.15Lf\n", PI_LD);
+    printf("PI .19Lf: %.19Lf\n", PI_LD);
+    printf("PI .36Lf: %.36Lf\n\n", PI_LD);
 
     // Create: Semicircle (Radius = 1) PI/180° = 1 rad
     float rad_1       = (float)PI_D / 180;
@@ -79,19 +73,20 @@ void math_d(void){
     printf("Sine:                %f\n\n", sin1);
 
     // Radian
-    printf("float asinf(x):       %.6f\n", result_1);
-    printf("double asin(x):       %.15f\n", result_2);
-    printf("Long double asinl(x): %.19Lf\n\n", result_3);
+    printf("float asinf(x):       %.15f\n", result_1);
+    printf("double asin(x):       %.19f\n", result_2);
+    printf("Long double asinl(x): %.36Lf\n\n", result_3);
 
     // Angle
-    printf("result/rad float:       %.7f°\n", result_1/rad_1);
-    printf("result/rad double :     %.15f°\n", result_2/rad_2);
-    printf("result/rad Long double: %.19Lf°\n", result_3/rad_3);
+    printf("result/rad float:       %.15f°\n", result_1/rad_1);
+    printf("result/rad double :     %.19f°\n", result_2/rad_2);
+    printf("result/rad Long double: %.36Lf°\n", result_3/rad_3);
+
     printf("\nStandard hardware cannot mathematically achieve greater"
            "precision with floating-point numbers.\n\n");
     
     printf("Output with 19 decimal places.\n");
-    printf("With `long double`, values ​​may become imprecise after 15 digits, " 
+    printf("With `long double`, values may become imprecise after 15 digits, " 
            "depending on the system and compiler being used.\n");
     printf("result/rad Long double: %.19Lf°\n\n", result_3/rad_3);
 
@@ -108,9 +103,20 @@ void math_d(void){
         printf("Not close enough.\n\n");
     }
    
-    long double digit_3 = 1e-16L;           // Permissible deviation (0.0000000000000001)
+    long double digit_2 = 1e-16L;           // Permissible deviation (0.0000000000000001)
 
-    printf("digit .16 %.19Lf\n", digit_3);
+    printf("digit .16 %.19Lf\n", digit_2);
+
+    if (fabsl(angle - 30.0L) < digit_2) {
+        printf("Close enough.\n\n");
+    }
+    else{
+        printf("Not close enough.\n\n");
+    }
+
+    long double digit_3 = 1e-19L;           // Permissible deviation (0.0000000000000001)
+
+    printf("digit .19 %.19Lf\n", digit_3);
 
     if (fabsl(angle - 30.0L) < digit_3) {
         printf("Close enough.\n\n");
