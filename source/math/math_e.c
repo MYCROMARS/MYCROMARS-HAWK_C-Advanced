@@ -18,44 +18,47 @@ void math_e(void){
     // #endif
     
     // Create & assign
-    int e = 1;
+    int exponent = 1;
     double x;
     double y;
 
     // Euler's number exp^x
-    x = exp(e);
+    x = exp(exponent);
 
     // Output
-    printf("To the power e: %d\n", e);
-    printf("Euler's number exp^%d: %.5f\n\n", e, x);
+    printf("To the power e: %d\n", exponent);
+    printf("Euler's number exp^%d: %.5f\n\n", exponent, x);
     
     
     // Euler's number exp^x
-    e = 2;
-    x = exp(e);
+    exponent = 2;
+    x = exp(exponent);
 
     // Output
-    printf("To the power e: %d\n", e);
-    printf("Euler's number exp^%d: %.5f\n\n", e, x);
+    printf("To the power e: %d\n", exponent);
+    printf("Euler's number exp^%d: %.5f\n\n", exponent, x);
     
     
     // 2 exp^x
-    e = 3;
-    x = exp2(e);
+    // The function exp2() does not use Euler's number as its base; instead, it uses the number 2.
+    // With e = 3, the program calculates 2 * 2 * 2 = 8.
+
+    exponent = 3;
+    x = exp2(exponent);
 
     // Output
-    printf("To the power e: %d\n", e);
-    printf("Number 2 exp^%d: %.5f\n\n", e, x);
+    printf("To the power e: %d\n", exponent);
+    printf("Number 2 exp^%d: %.5f\n\n", exponent, x);
     
     
     // x to the power of y
-    e = 4;
+    exponent = 4;
     x = 3; 
-    y = pow(x, e); // e can be : 1/2
+    y = pow(x, exponent); // e can be : 1/2
 
     // Output
-    printf("To the power e: %d\n", e);
-    printf("Number %.f exp^%d: %.5f\n\n", x, e, y);
+    printf("To the power e: %d\n", exponent);
+    printf("Number %.f exp^%d: %.5f\n\n", x, exponent, y);
     
     
     // squuare root of x
@@ -75,3 +78,4 @@ void math_e(void){
     printf("Number x: %.f\n", x);
     printf("Qube root of sqrt(%.f): %.2f\n", x, y);
 }
+
