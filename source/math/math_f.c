@@ -48,6 +48,15 @@ void math_f(void){
     // Output
     printf("lround(x) rounded nearest: %.1f\n", x);
     printf("Result long int:           %ld\n\n", (long int)y);
+
+    // Rounds to the nearest int, result long int ------------------
+    //x3 = 50001.4;
+    x = 1111111112.5;
+    y = lround(x);
+
+    // Output
+    printf("lround(x) rounded nearest: %.1f\n", x);
+    printf("Result long int:           %ld\n\n", (long int)y);
     
 
     // Rounds to the nearest int, result long long int --------------
@@ -71,13 +80,13 @@ void math_f(void){
     // ***************************************************************
     // FPU rounding mode (Floating Point Unit) 
     // lrint(x) & llrint(x) Uses the current CPU rounding instruction
-    printf("\nMy operating system uses the current CPU rounding instruction: mode 1\n");
-    printf("Rounding mode FLT_ROUNDS: %d\n\n", FLT_ROUNDS);
-    printf("It rounds alternately down and up at .5\n");
-    printf("It rounds down for the number 0 and for even numbers. \
-        And it rounds up for even numbers.\n\n");
 
-    
+    printf("Current Operating System Rounding mode FLT_ROUNDS: %d\n\n", FLT_ROUNDS);
+
+    printf("At mode 1: When rounding a value ending in .5, lrint() only rounds up if the preceding " 
+           "number is odd; otherwise, it rounds down.\n");
+    printf("For the number 0 and for even numbers, the value is rounded down.\n\n");
+
     // Rounds to the nearby int, result long int --------------------
     x = 1000000000.5;
     y = lrint(x);
