@@ -69,5 +69,6 @@ void time_d(void){
     printf("Hour: %d\n", v6);
     printf("Minutes: %d\n", v7);
     printf("Seconds: %d\n\n", v8);
+    
     printf("Summertime: %d\n", v9);
 }

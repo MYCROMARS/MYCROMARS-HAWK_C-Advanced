@@ -17,7 +17,7 @@ void time_e(void){
     target_date.tm_mon = 0;             // 0...11
     target_date.tm_mday = 1;            // 1...31
 
-    // Create & Assign: korrigiert und füllt Felder
+    // Create & Assign: corrects and fills in fields
     mktime(&target_date);
 
     // Assign
