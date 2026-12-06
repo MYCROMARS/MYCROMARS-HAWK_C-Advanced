@@ -23,7 +23,7 @@ void time_a(void){
     }
 
     // Output
-    printf("Time with ctime:              %s", ctime(&time_a));
+    printf("Time with ctime:              %s\n", ctime(&time_a));
     
     // Create: store current Time & Date ----------------------- Method 2
     time_t time_b;
@@ -35,16 +35,18 @@ void time_a(void){
     struct tm* pointer_a;
     struct tm* pointer_b;
     
-    // Assign: Convert to Local Time
-    pointer_a = localtime(&time_b);
+    // Assign: Convert it to UTC time
+    pointer_a = gmtime(&time_b);
 
     // Output
-    printf("Time with localtime, asctime: %s", asctime(pointer_a));
-    
-    // Convert it to UTC time
-    pointer_b = gmtime(&time_b);
-    
+    printf("Time with gmtime, asctime, GMT+0: %s", asctime(pointer_a));
+
+
+    // Assign: Convert to Local Time
+    pointer_b = localtime(&time_b);
+
     // Output
-    printf("Time with gmtime, asctime:    %s", asctime(pointer_b));
+    printf("Time with localtime, asctime:     %s", asctime(pointer_b));
+    
     
 }

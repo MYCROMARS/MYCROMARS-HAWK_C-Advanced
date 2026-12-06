@@ -8,10 +8,10 @@ void time_b(void){
     printf("### TIME B: Time difference ###\n\n");
     
     // Create: store current Time & Date -----------------------s
-    time_t time_a, time_b;
+    time_t time_a1, time_b1;
 
     // Assign: current time
-    time_a = time(NULL);
+    time_a1 = time(NULL);
 
     // Create
     int a = 1;
@@ -24,7 +24,14 @@ void time_b(void){
         printf("Input a number: ");
 
         // Input
-        scanf("%d", &a);
+        if  (scanf("%d", &a) !=1) {
+            printf("Wrong Input! Please enter only numbers.\n\n");
+
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+
+            continue;
+        }
        
         // Statement 
          if (a < b) {
@@ -34,15 +41,15 @@ void time_b(void){
          else if (a>b){
              // Output
              printf("Input is greater than %d\n\n", b);
-            }
-            else 
+        }
+        else 
             // Output
             printf("Input is equals %d\n\n", b);
     }
     
     // Assign: current time
-    time_b = time(NULL);
+    time_b1 = time(NULL);
 
     // Output
-    printf("Time required: %.2f seconds\n", difftime(time_b, time_a));       
+    printf("Time required: %.2f seconds\n", difftime(time_b1, time_a1));       
 }
