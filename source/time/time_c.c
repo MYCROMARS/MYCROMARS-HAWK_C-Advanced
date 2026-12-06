@@ -30,7 +30,7 @@ void time_c(void){
     // Current time
     time(&time_a);
 
-    // Create: store Local time
+    // Create typ: store Local time
     struct tm *pointer_a;
 
     // Assign: Convert to Local Time
@@ -98,11 +98,10 @@ void time_c(void){
     strftime(save_d, 80, "Day of the Month (d): %d", pointer_a);
     printf("%s\n\n", save_d);
 
-    
     // Weekday
-    strftime(save_e, 80, "Weekday (a): %a", pointer_a);
+    strftime(save_e, 80, "Weekday (a):            %a", pointer_a);
     printf("%s\n", save_e);
-   
+    
     // Weekday advertised
     strftime(save_e, 80, "Weekday advertised (A): %A", pointer_a);
     printf("%s\n", save_e);
@@ -113,11 +112,16 @@ void time_c(void){
    
    
     // Calendar week, 1. Day: Sunday
-    strftime(save_g, 80, "Calendar week (U): %U", pointer_a);
+    strftime(save_g, 80, "Calendar week 1. Day: Sunday, US (U):       %U", pointer_a);
     printf("%s\n", save_g);
     
     // Calendar week, 1. Day: Monday
-    strftime(save_g, 80, "Calendar week (W): %W", pointer_a);
+    strftime(save_g, 80, "Calendar week 1. Day: Monday, UK/US (W):    %W", pointer_a);
+    printf("%s\n", save_g);
+
+    // Calendar week, 1. Day: Monday ISO-8601
+    // The first week that contains at least 4 days in the new year.
+    strftime(save_g, 80, "Calendar week 1. Day: Monday, ISO-8601 (V): %V", pointer_a);
     printf("%s\n\n", save_g);
 
 
