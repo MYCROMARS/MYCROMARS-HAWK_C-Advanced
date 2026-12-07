@@ -10,7 +10,7 @@ void memory_c(void){
     int a = 4;
     
     // Allocate 4 Address's to Pointer with the size of int
-    int *pointer = (int *)calloc(a, sizeof(int));
+    int *pointer = calloc(a, sizeof(*pointer));
     
     // Check
     if (pointer == NULL)
@@ -38,6 +38,7 @@ void memory_c(void){
         
         // Output
         printf("\nValues assigned:\n");
+
         for (int i = 0; i < a; i++)
         {
             printf("Pointer %d: %d\n", i, pointer[i]);

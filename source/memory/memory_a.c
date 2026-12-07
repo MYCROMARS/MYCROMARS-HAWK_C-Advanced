@@ -10,7 +10,7 @@ void memory_a(void){
     int a = 3;
     
     // Allocate 3 Address's to Pointer with the size of int
-    int *pointer = (int *)malloc(sizeof(int)*a);
+    int *pointer = malloc(a* sizeof(*pointer));
     
     // Check
     if (pointer == NULL)
