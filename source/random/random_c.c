@@ -4,12 +4,16 @@
 // Platform: Windows
 #ifdef _WIN32 
     #include <windows.h>
-#elifdef __APPLE__
+    #define WAIT_1S() Sleep(1000)
+ #elif defined(__APPLE__)
     #include<unistd.h>
-#elifdef __linux__
+    #define WAIT_1S() usleep(1000000)
+#elif define(__linux__)
     #include<unistd.h>
+    #define WAIT_1S() sleep(1)
 #endif
 
+ 
 // Main Function
 void random_c(void){
   
@@ -19,30 +23,23 @@ void random_c(void){
     // Create
     int seconds_1;
     int seconds_2;
-    int pause;
     int randomNumber[2];
     
     // Create: Time
-    time_t TM1;
-    
-    // Get Time
-    TM1 = time(NULL);
-    
-    // Create: store Local time in pointer
-    struct tm *pointer_a;
+    time_t TM1 = time(NULL);
 
     // Check
-    if (time(&TM1) == -1)
+    if (TM1 == -1)
     {
         printf("Time not available.\n");
         exit(1);
     }
 
     // set 1. Random with current time ---------------
-    srand((unsigned) time(&TM1));
+    srand((unsigned) TM1);
 
     // Assign: Random 1...10
-    pause = (rand() % 10) +1;
+    int pause = (rand() % 10) +1;
 
     randomNumber[0] = (rand() % 100) +1;
     randomNumber[1] = (rand() % 100) +1;
@@ -52,68 +49,54 @@ void random_c(void){
     printf("Random Number 1: %d\n", randomNumber[0]);
     printf("Random Number 2: %d\n\n", randomNumber[1]);
 
+    // Create: Time: Start time
+    time_t start_time = TM1;
 
-    // Current time ---------------------------------
-    time(&TM1);
-
-    // Assign: Convert to Local Time
-    pointer_a = localtime(&TM1);
+    // Create: store Local time in pointer, Convert to Local Time
+    struct tm *time_info = localtime(&TM1);
 
     // Seconds
     //strftime(save_a, 80, "Seconds (S): %S", pointer_a);
-    seconds_1 = pointer_a->tm_sec;
+    seconds_1 = time_info->tm_sec;
+
+    // Assign: Goal
+    seconds_2 = (seconds_1 + pause) % 60;
     
     // Output
     //printf("%s\n", save_a);
-    printf("Current second: %d\n", seconds_1);
-    printf("Start Loop...\n");
+    printf("Start Time:            %02d:%02d (min:sec)\n", time_info->tm_min, seconds_1);
+    printf("...\n");
     
-    // Assign: Goal
-    seconds_2 = (seconds_1 + pause) % 59;
-
+    
     // Loop: As long seconds_1 is not seconds_2 or seconds_2+1 (range = 2)
-    while ((seconds_1 != seconds_2) && (seconds_1 != seconds_2+1))
+    while ((seconds_1 != seconds_2) && (seconds_1 != (seconds_2+1) % 60))
     {
-        // Platform: Windows
-        #ifdef _WIN32 
-            Sleep(1000);
-        #elifdef __APPLE__
-            // macOS, (1s = 1000000 )
-            usleep(1000000);
-        #elifdef __linux__
-            sleep(5);
-        #endif
-
+        WAIT_1S();
+        
+        TM1 = time(NULL);
+        
         // No Time
-        if (time(&TM1) == -1)
+        if (TM1 == -1)
         {
             printf("Time not available.\n");
             exit(1);
         }
-
-        // Current time
-        time(&TM1);
-    
-        // Assign: Convert to Local Time
-        pointer_a = localtime(&TM1);
         
-        // Assign
-        seconds_1 = pointer_a->tm_sec;
+        // Assign: Convert to Local Time
+        time_info = localtime(&TM1);
+        seconds_1 = time_info->tm_sec;
     }
+    
+    int actual_pause = (int)(TM1 - start_time);
     
     // Output
-    printf("Current Second: %d\n", seconds_1);
-    printf("Goal Second:    %d\n\n", seconds_2);
+    printf("End Time:              %02d:%02d (min:sec)\n", time_info->tm_min, seconds_1);
+    printf("Goal Second:           %d\n", seconds_2);
+    printf("Actual Pause Duration: %d\n\n", actual_pause);
 
-    // No Time
-    if (time(&TM1) == -1)
-    {
-        printf("Time not available.\n");
-        exit(1);
-    }
-
+ 
     // set 2. Random with current time ---------------
-    srand((unsigned) time(&TM1));
+    srand((unsigned) TM1);
 
     // Assign: Random
     randomNumber[0] = (rand() % 100) +1;
