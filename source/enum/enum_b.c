@@ -14,7 +14,6 @@ void enum_b(void)
         NEXT      // starts counting
     }ITEM = BOTTLE;
 
-    
     // Output
     printf("WATCH: %d\n", WATCH);       // 2
     printf("CANDIES: %d\n", CANDIES);   // 4

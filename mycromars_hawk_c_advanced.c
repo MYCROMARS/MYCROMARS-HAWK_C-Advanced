@@ -2,7 +2,7 @@
 MYCROMARS HAWK 
 C Programming Advanced v1.0.5
 
-Copyright (C) 2026 Alexander Rudi
+Copyright (C) 2026-2027 Alexander Rudi
 Licensed: GNU General Public License v3.0
 
 Source code:
@@ -47,9 +47,10 @@ int main()
     printf("MYCROMARS HAWK\n");
     printf("C Programming Advanced v1.0.5\n\n");
 
-    printf("MYCROMARS HAWK Copyright (C) 2026 Alexander Rudi\n");
+    printf("MYCROMARS HAWK Copyright (C) 2026-2027 Alexander Rudi\n");
     printf("This program comes with ABSOLUTELY NO WARRANTY\n");
-    printf("This is free software, and you are welcome to redistribute it under certain conditions.\n");
+    printf("This is free software, and you are welcome to redistribute it " 
+           "under certain conditions.\n");
     printf("Licensed: GNU General Public License v3.0\n");
     printf("https://www.mycromars.com\n");
     

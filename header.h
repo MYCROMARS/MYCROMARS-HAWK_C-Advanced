@@ -10,8 +10,8 @@
     #include <time.h>
 
     // Here you can add Platform-specific Libraries: 
-    // They are currently integrated into the respective programs,
-    // so you can see where they are used.
+    // They are currently integrated into the respective programs, so you can see where they are used.
+    
     #ifdef _WIN32           // for Windows
         //#include <windows.h>
         //#include <dir.h>

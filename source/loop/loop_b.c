@@ -22,7 +22,6 @@ void loop_b(void)
         if (value >= 5){
             // Skip the rest and start next loop
             continue;
-
         }
         
         // Output
