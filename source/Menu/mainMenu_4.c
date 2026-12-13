@@ -1,7 +1,7 @@
 // Main Menu 4: BITS
 
 // Main function
-void mainMenu_4(int *m)
+void mainMenu_4([[maybe_unused]] int *m)
 {
         main_1:
 

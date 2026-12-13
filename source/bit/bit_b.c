@@ -45,11 +45,11 @@ void bit_b(void)
     int value_b1_2;
     int value_b1_3;
 
-    long binary_to_int_b1;
-    long binary_to_int_b2;
+    //long binary_to_int_b1;
+    //long binary_to_int_b2;
 
     int bit_b;              // placeholder for bit
-    char *hold_bits;
+    //char *hold_bits;
     int max_b = 255;
 
     #define BITS_B 8        // 8 bit
@@ -98,7 +98,7 @@ void bit_b(void)
         printf("\nInput is not a number!\n\n");
         
         // function: Catch invalid input
-        scanString_bit_a();
+        scanString_bit_b();
         
         // Go to
         goto main_2;

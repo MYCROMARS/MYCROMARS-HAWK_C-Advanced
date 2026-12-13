@@ -1,7 +1,7 @@
 // Main Menu 6: MACRO
 
 // Main function
-void mainMenu_6(int *m)
+void mainMenu_6([[maybe_unused]] int *m)
 {
         // Output
         printf("\n*** MACRO MENU ***\n");

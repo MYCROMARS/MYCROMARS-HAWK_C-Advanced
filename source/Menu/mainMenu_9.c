@@ -1,7 +1,7 @@
 // Main Menu 9: MEMORY
 
 // Main function
-void mainMenu_9(int *m)
+void mainMenu_9([[maybe_unused]] int *m)
 {
         // Output
         printf("\n*** MEMORY MENU ***\n");

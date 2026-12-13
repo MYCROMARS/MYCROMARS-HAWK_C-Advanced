@@ -23,7 +23,7 @@ void math_g(void){
     long int x1;
     long long int y1;
 
-    float x2, y2;
+    float x2;
 
     // Test long int (10)
     x1 = 2147483647;

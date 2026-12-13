@@ -35,12 +35,12 @@ void memory_b(void){
             printf("Pointer %d: %d\n", i, pointer[i]);
         }
         
-        printf("\nAddress of Pointer:     %p\n", &pointer);
-        printf("Address of Pointer Var: %p\n\n", pointer);
+        printf("\nAddress of Pointer:     %p\n", (void *)&pointer);
+        printf("Address of Pointer Var: %p\n\n", (void *)pointer);
 
         for (int i = 0; i < a; i++)
         {
-            printf("Address of Pointer Var %d: %p\n", i, &pointer[i]);
+            printf("Address of Pointer Var %d: %p\n", i, (void *)&pointer[i]);
         }
         
         // *** Re-allocation ***
@@ -72,12 +72,12 @@ void memory_b(void){
                 printf("Pointer %d: %d\n", i, pointer[i]);
             }
             
-            printf("\nAddress of Pointer:     %p\n", &pointer);
-            printf("Address of Pointer Var: %p\n\n", pointer);
+            printf("\nAddress of Pointer:     %p\n", (void *)&pointer);
+            printf("Address of Pointer Var: %p\n\n", (void *)pointer);
 
             for (int i = 0; i < a; i++)
             {
-                printf("Address of Pointer Var %d: %p\n", i, &pointer[i]);
+                printf("Address of Pointer Var %d: %p\n", i, (void *)&pointer[i]);
             }
         }
 
@@ -92,7 +92,7 @@ void memory_b(void){
         printf("Pointer Var is set to NULL.\n\n");
 
         // Output  
-        printf("Address of Pointer:     %p\n", &pointer);
-        printf("Address of Pointer Var: %p\n\n", pointer);
+        printf("Address of Pointer:     %p\n", (void *)&pointer);
+        printf("Address of Pointer Var: %p\n\n", (void *)pointer);
     }
 }

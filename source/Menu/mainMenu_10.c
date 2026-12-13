@@ -1,7 +1,7 @@
 // Main Menu 10: RANDOM
 
 // Main function
-void mainMenu_10(int *m)
+void mainMenu_10([[maybe_unused]] int *m)
 {
         // Output
         printf("\n*** RANDOM MENU ***\n");

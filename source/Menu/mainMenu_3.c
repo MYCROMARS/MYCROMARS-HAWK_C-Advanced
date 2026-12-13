@@ -1,7 +1,7 @@
 // Main Menu 3: OUTPUT
 
 // Main function
-void mainMenu_3(int *m)
+void mainMenu_3([[maybe_unused]] int *m)
 {
     // Output
         printf("\n*** OUTPUT MENU ***\n");

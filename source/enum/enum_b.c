@@ -12,7 +12,7 @@ void enum_b(void)
         CANDIES = 4, 
         BOTTLE = 0,
         NEXT      // starts counting
-    }ITEM;
+    }ITEM = BOTTLE;
 
     
     // Output
@@ -34,7 +34,7 @@ void enum_b(void)
     ITEM = CANDIES;
 
     // Output
-    printf("ITEM CANDYS: %d\n", ITEM);  // 4
+    printf("ITEM CANDIES: %d\n", ITEM);  // 4
     
     // Assign
     ITEM = BOTTLE;

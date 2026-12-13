@@ -45,11 +45,11 @@ void bit_c(void)
     int value_c2_1;
     int value_c3_1;
 
-    long binary_to_int_c1;
-    long binary_to_int_c2;
+    //long binary_to_int_c1;
+    //long binary_to_int_c2;
     
     int bit_c;          // placeholder for bit
-    char *hold_bits;
+    //char *hold_bits;
     int max_c = 255;
 
     #define BITS_C 8    // 8 bit

@@ -1,7 +1,7 @@
 // Main Menu 8: TIME
 
 // Main function
-void mainMenu_8(int *m)
+void mainMenu_8([[maybe_unused]] int *m)
 {
         // Output
         printf("\n*** TIME MENU ***\n");

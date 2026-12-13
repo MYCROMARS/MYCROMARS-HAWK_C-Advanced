@@ -1,7 +1,7 @@
 // Main Menu 2: ENUM
 
 // Main function
-void mainMenu_2(int *m)
+void mainMenu_2([[maybe_unused]] int *m)
 {
     // Output
     printf("\n*** ENUM MENU ***\n");

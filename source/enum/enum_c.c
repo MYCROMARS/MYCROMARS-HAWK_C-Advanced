@@ -28,7 +28,7 @@ void enum_c(void)
     printf("Input a number 1...5: ");
 
     // Input
-    if((scanf("%d", &number)) != isNumber)
+    if((scanf("%d", &number)) != (int)isNumber)
     {
         // Output
         printf("Input is not a number! \n\n");

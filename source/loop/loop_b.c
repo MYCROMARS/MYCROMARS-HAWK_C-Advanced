@@ -19,11 +19,13 @@ void loop_b(void)
         value++;
 
         // Conditional statment
-        if (value >= 5)
+        if (value >= 5){
             // Skip the rest and start next loop
             continue;
 
-            // Output
-            printf("++\n");
+        }
+        
+        // Output
+        printf("++\n");
     } 
 } 

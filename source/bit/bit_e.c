@@ -44,7 +44,7 @@ void bit_e(void)
     int bit_size_e1;
     int bit_size_e2;
 
-    char *hold_bits;
+    //char *hold_bits;
     int max_e = 255;
 
     #define BITS_E 16   // 16 bit
@@ -53,8 +53,8 @@ void bit_e(void)
     // Placeholder for bit's
     int array_bits_e1[BITS_E] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};  
 
-    long binary_to_int_e1;
-    long binary_to_int_e2;
+    //long binary_to_int_e1;
+    //long binary_to_int_e2;
 
     int negative_e = 0;
     

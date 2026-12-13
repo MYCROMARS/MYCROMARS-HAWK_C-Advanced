@@ -44,12 +44,12 @@ void memory_c(void){
             printf("Pointer %d: %d\n", i, pointer[i]);
         }
         
-        printf("\nAddress of Pointer:     %p\n", &pointer);
-        printf("Address of Pointer Var: %p\n\n", pointer);
+        printf("\nAddress of Pointer:     %p\n", (void *)&pointer);
+        printf("Address of Pointer Var: %p\n\n", (void *)pointer);
 
         for (int i = 0; i < a; i++)
         {
-            printf("Address of Pointer Var %d: %p\n", i, &pointer[i]);
+            printf("Address of Pointer Var %d: %p\n", i, (void *)&pointer[i]);
         }
         
         // Free memory
@@ -62,7 +62,7 @@ void memory_c(void){
         printf("\nMemory is free now.\n");
         printf("Pointer Var is set to NULL.\n\n");
 
-        printf("Address of Pointer:     %p\n", &pointer);
-        printf("Address of Pointer Var: %p\n\n", pointer);
+        printf("Address of Pointer:     %p\n", (void *)&pointer);
+        printf("Address of Pointer Var: %p\n\n", (void *)pointer);
     }
 }

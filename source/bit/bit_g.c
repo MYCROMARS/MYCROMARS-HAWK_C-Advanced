@@ -33,11 +33,11 @@ void bit_g(void)
     int menu;
     int value_g1;
     int value_g1_1;
-    int bit_g1;     // placeholder for bit
+    //int bit_g1;     // placeholder for bit
     int bit_g2;     // placeholder for bit
     int bit_size_g1;
-    long binary_to_int_g1;
-    char *hold_bits;
+    //long binary_to_int_g1;
+    //char *hold_bits;
     int max_g = 255;
     int negative_g = 0;
     int count_g = BITS_G-1;
@@ -131,7 +131,7 @@ void bit_g(void)
             // Assign: reset
             value_g1 = 0;
             value_g1_1 = 0;
-            bit_g1 = 0;     
+            //bit_g1 = 0;     
             bit_g2 = 0;    
             bit_size_g1 = 0;
             negative_g = 0;

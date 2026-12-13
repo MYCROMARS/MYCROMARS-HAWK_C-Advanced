@@ -51,7 +51,7 @@ void bit_d(void)
     int array_bits_d1[BITS_D] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};  // String 1 Placeholder for bit's
 
     long binary_to_int_d1;
-    long binary_to_int_d2;
+    //long binary_to_int_d2;
 
     int negative_d = 0;
     

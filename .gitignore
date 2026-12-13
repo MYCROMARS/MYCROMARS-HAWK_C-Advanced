@@ -1,1 +1,18 @@
 *.json
+
+# Kompilierte Programme (Windows & macOS/Linux)
+*.exe
+*.out
+mycromars_hawk_c_advanced
+
+# Debug- und Objektdateien
+*.o
+*.obj
+*.pdb
+*.dSYM/
+
+# VS Code & Betriebssystem-Dateien
+.vscode/
+.DS_Store
+Thumbs.db
+

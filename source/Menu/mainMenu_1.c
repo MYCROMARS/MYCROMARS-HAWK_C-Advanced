@@ -1,7 +1,7 @@
 // Main Menu 1: LOOP
 
 // Main function
-void mainMenu_1(int *m)
+void mainMenu_1([[maybe_unused]] int *m)
 {
         // Output
         printf("\n*** LOOP MENU ***\n");

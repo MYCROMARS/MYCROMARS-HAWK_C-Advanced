@@ -4,7 +4,7 @@
 // Main Menu 0: EXIT 
 
 // Main function
-void mainMenu_0(int *m)
+void mainMenu_0([[maybe_unused]] int *m)
 {
     // Output
     printf("\n### PROGRAM EXIT ###\n");

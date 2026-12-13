@@ -1,7 +1,7 @@
 // Main Menu 5: DATA
 
 // Main function
-void mainMenu_5(int *m)
+void mainMenu_5([[maybe_unused]] int *m)
 {
         // Output
         printf("\n*** DATA MENU ***\n");

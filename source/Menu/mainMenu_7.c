@@ -1,7 +1,7 @@
 // Main Menu 7: MATH
 
 // Main function
-void mainMenu_7(int *m)
+void mainMenu_7([[maybe_unused]] int *m)
 {
         // Output
         printf("\n*** MATH MENU ***\n");

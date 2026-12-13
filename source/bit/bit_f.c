@@ -44,7 +44,7 @@ void bit_f(void)
     int bit_size_f1;
     int bit_size_f2;
 
-    char *hold_bits;
+    //char *hold_bits;
     int max_f = 255;
 
     #define BITS_F 16   // 16 bit
@@ -53,8 +53,8 @@ void bit_f(void)
     // String 1 Placeholder for bit's
     int array_bits_f1[BITS_F] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};  
 
-    long binary_to_int_f1;
-    long binary_to_int_f2;
+    //long binary_to_int_f1;
+    //long binary_to_int_f2;
 
     int negative_f = 0;
     
