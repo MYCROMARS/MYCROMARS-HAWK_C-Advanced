@@ -19,5 +19,5 @@ void enum_a(void)
     printf("PEN: %d\n", PEN);           // 1
     printf("WALLET: %d\n\n", WALLET);   // 2
 
-    printf("ITEM: %d\n", ITEM);       // 0
+    printf("ITEM: %d\n", ITEM);         // 0
 }
