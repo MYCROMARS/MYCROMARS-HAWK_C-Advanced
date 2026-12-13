@@ -25,6 +25,8 @@ You should have received a copy of the GNU General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 
+This Program I wrote in VS Code using the C23 standard. It is compatible with Windows, Linux, and macOS. 
+Use -std=c23 in the tasks.json file in VS Code for GCC/Clang, or /std:clatest for MSVC.
 
 *** CONTENT 45 ***
 

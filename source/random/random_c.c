@@ -5,10 +5,10 @@
 #ifdef _WIN32 
     #include <windows.h>
     #define WAIT_1S() Sleep(1000)
- #elif defined(__APPLE__)
+ #elifdef __APPLE__
     #include<unistd.h>
     #define WAIT_1S() usleep(1000000)
-#elif define(__linux__)
+#elifdef __linux__
     #include<unistd.h>
     #define WAIT_1S() sleep(1)
 #endif
